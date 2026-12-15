@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Session cleanup">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#2d5bd1"/>
+  <g fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 22h28"/>
+    <path d="M27 22v-3.6c0-.9.7-1.6 1.6-1.6h6.8c.9 0 1.6.7 1.6 1.6V22"/>
+    <path d="M22 22l1.9 23.1c.1 1.2 1.1 2.2 2.3 2.2h11.6c1.2 0 2.2-1 2.3-2.2L42 22"/>
+    <path d="M29 28.6v10.8M35 28.6v10.8"/>
+  </g>
+</svg>

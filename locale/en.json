@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Session cleanup",
+    "description": "Permanently deletes a stored Session and its log from the sidebar session menu, with an explicit confirmation step.",
+    "detail": "docs/DETAIL.md"
+  }
+}

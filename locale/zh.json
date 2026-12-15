@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "会话清理",
+    "description": "在侧栏会话菜单中永久删除已存储的会话及其日志，删除前需要二次确认。",
+    "detail": "docs/DETAIL.md"
+  }
+}
