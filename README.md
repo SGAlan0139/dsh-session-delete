@@ -50,9 +50,9 @@ npm pack   # 生成 local-session-delete-1.0.0.tgz
 
 ## 要求
 
-- 目标 DSH 需提供 `webServer`、`connection`、`sessionPersistence` 三个 Host 服务
+- 目标 DSH 需提供 `webServer`、`sessionPersistence` 两个 Host 服务
 - 客户端包：`@deepseek-ai/dsh-client-ui-workspace`、`@deepseek-ai/dsh-client-ui-context-menu`、`@deepseek-ai/dsh-api-session-controller`
-- 浏览器侧按钮调用 Host 路由 `/api/session-delete/delete`（与其他第一方路由同级的连接信任栅栏保护）
+- 浏览器侧按钮调用 Host 路由 `/api/session-delete/delete`（`auth: 'required'`，由 webServer 默认的认证准入保护）
 
 ## 结构
 

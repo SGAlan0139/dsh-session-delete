@@ -16,8 +16,8 @@
  * 4. the Session directory (every format generation plus the lock file) is
  *    removed.
  *
- * The browser action reaches this through one authenticated POST route,
- * behind the composition's connection trust fence.
+ * The browser action reaches this through one authenticated POST route.
+ * webServer routes require an authenticated Peer by default (DSH 1214+).
  */
 import { readdir, rm } from 'node:fs/promises'
 import { basename, dirname } from 'node:path'
@@ -25,8 +25,12 @@ import { basename, dirname } from 'node:path'
 /** Cordis plugin name. */
 export const name = 'session-delete'
 
-/** The route carrier, the trust fence, and the Session storage seam. */
-export const inject = ['webServer', 'connection', 'sessionPersistence']
+/**
+ * The route carrier and the Session storage seam. Route admission (auth) is
+ * handled by webServer itself: registrations require an authenticated peer by
+ * default (DSH >= 0.2.2-rc.2 / 1214), so no manual trust-fence check is needed.
+ */
+export const inject = ['webServer', 'sessionPersistence']
 
 /** POST route receiving `{ sessionId }`; exact match outranks the `/api` bridge prefix. */
 export const DELETE_ROUTE_PATH = '/api/session-delete/delete'
@@ -152,25 +156,11 @@ async function removeStoredSession(ctx, sessionId) {
  * @param ctx - Host plugin context.
  */
 export function apply(ctx) {
-  /**
-   * Answer an untrusted or unauthenticated request.
-   * @param req - HTTP request.
-   * @param res - HTTP response.
-   * @returns true when the request was rejected.
-   */
-  const rejected = (req, res) => {
-    const rejection = ctx.connection.requestRejection(req)
-    if (rejection === undefined) return false
-    res.statusCode = rejection
-    res.end()
-    return true
-  }
-
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact',
     path: DELETE_ROUTE_PATH,
+    auth: 'required',
     handler: async (req, res) => {
-      if (rejected(req, res)) return
       if (req.method !== 'POST') {
         res.statusCode = 405
         res.setHeader('allow', 'POST')

@@ -27,4 +27,4 @@ Deletion is irreversible: no archive snapshot or undo entry is written.
 
 ## Requirements
 
-The Web UI and the Host must both be running this bundle; the browser action calls the Host route `/api/session-delete/delete`, which is guarded by the same connection trust fence as other first-party routes.
+The Web UI and the Host must both be running this bundle; the browser action calls the Host route `/api/session-delete/delete`, which is registered with `auth: 'required'` and admitted by webServer's authenticated-peer check (DSH 1214+). On older DSH builds that still expose `connection.requestRejection`, use the previous release of this plugin.

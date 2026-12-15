@@ -8,7 +8,7 @@
 
 ## 前提条件
 
-- 目标 DSH 版本需提供 `webServer`、`connection`、`sessionPersistence` 三个 Host 服务，以及客户端包：
+- 目标 DSH 版本需提供 `webServer`、`sessionPersistence` 两个 Host 服务，以及客户端包：
   - `@deepseek-ai/dsh-client-ui-workspace`
   - `@deepseek-ai/dsh-client-ui-context-menu`
   - `@deepseek-ai/dsh-api-session-controller`
